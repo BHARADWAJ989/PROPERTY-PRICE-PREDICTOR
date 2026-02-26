@@ -1,0 +1,497 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+:root {
+    --bg-color: #0d0818;
+    --surface-color: rgba(26, 10, 46, 0.7);
+    --primary-color: #c026d3;
+    /* Hot Magenta */
+    --accent-color: #e879f9;
+    /* Vivid Pink */
+    --secondary-bg: #1a0a2e;
+    --text-color: #fdf4ff;
+    --text-muted: #c4b5fd;
+    --error-color: #f43f5e;
+    --card-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    --transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+@keyframes aurora-flow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    25% {
+        background-position: 50% 0%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    75% {
+        background-position: 50% 100%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: linear-gradient(-45deg, #0d0818, #1a0a2e, #2d1553, #0d0818, #1f0b3a, #3b0764);
+    background-size: 600% 600%;
+    animation: aurora-flow 18s ease infinite;
+    background-attachment: fixed;
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Graphical Effect: Aurora Orbs */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(ellipse at 15% 20%, rgba(192, 38, 211, 0.2) 0%, transparent 40%),
+        radial-gradient(ellipse at 85% 75%, rgba(232, 121, 249, 0.15) 0%, transparent 40%),
+        radial-gradient(ellipse at 50% 50%, rgba(109, 40, 217, 0.1) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+    animation: orb-pulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes orb-pulse {
+    from {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://grainy-gradients.vercel.app/noise.svg');
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding-top: 2rem;
+}
+
+h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #f0abfc 0%, #c026d3 40%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px rgba(192, 38, 211, 0.4));
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        filter: drop-shadow(0 0 12px rgba(192, 38, 211, 0.3));
+    }
+
+    to {
+        filter: drop-shadow(0 0 35px rgba(232, 121, 249, 0.7));
+    }
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 992px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    background: rgba(13, 8, 24, 0.55);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px);
+    padding: 2.5rem;
+    border-radius: 30px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(192, 38, 211, 0.25);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.card:hover {
+    border-color: rgba(232, 121, 249, 0.7);
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.7), 0 0 30px rgba(192, 38, 211, 0.15);
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(192, 38, 211, 0.08), transparent);
+    transition: 0.8s;
+}
+
+.card:hover::after {
+    left: 100%;
+}
+
+.custom-select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.custom-select-trigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.custom-select-trigger input {
+    width: 100%;
+    padding-right: 40px;
+    /* Space for arrow */
+}
+
+.dropdown-arrow {
+    position: absolute;
+    right: 15px;
+    color: var(--primary-color);
+    cursor: pointer;
+    transition: transform 0.3s;
+    pointer-events: none;
+}
+
+.options-container {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: 100%;
+    background: rgba(26, 10, 46, 0.95);
+    border: 1px solid rgba(192, 38, 211, 0.4);
+    border-radius: 12px;
+    max-height: 250px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(192, 38, 211, 0.1);
+    backdrop-filter: blur(20px);
+}
+
+.options-container.show {
+    display: block;
+    animation: fadeInDown 0.3s ease-out;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.option-item {
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.option-item:last-child {
+    border-bottom: none;
+}
+
+.option-item:hover {
+    background: rgba(192, 38, 211, 0.15);
+    color: var(--accent-color);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px 16px;
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 10px;
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(192, 38, 211, 0.2), 0 0 15px rgba(192, 38, 211, 0.1);
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #7c3aed 0%, #c026d3 50%, #db2777 100%);
+    background-size: 200% 200%;
+    animation: btn-shine 4s ease infinite;
+    border: none;
+    border-radius: 14px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 8px 30px rgba(192, 38, 211, 0.4);
+}
+
+@keyframes btn-shine {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+button:hover {
+    transform: scale(1.03) translateY(-3px);
+    box-shadow: 0 16px 40px rgba(192, 38, 211, 0.6);
+}
+
+.result-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.price-display {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--accent-color);
+    margin: 1rem 0;
+    text-shadow: 0 0 30px rgba(232, 121, 249, 0.7);
+    transition: var(--transition);
+}
+
+.price-display:hover {
+    transform: scale(1.1);
+    text-shadow: 0 0 60px rgba(232, 121, 249, 1);
+}
+
+.currency {
+    font-size: 1.5rem;
+    vertical-align: super;
+    margin-right: 5px;
+}
+
+.stats-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.feature-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.rating-badge {
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+    background: rgba(192, 38, 211, 0.1);
+    border: 1px solid rgba(192, 38, 211, 0.5);
+    box-shadow: 0 0 15px rgba(192, 38, 211, 0.2);
+}
+
+.emi-box {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: var(--secondary-bg);
+    border-radius: 12px;
+}
+
+.emi-amount {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+@media (max-width: 992px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.graph-container {
+    height: 400px;
+    width: 100%;
+}
+
+.loader {
+    display: none;
+    width: 32px;
+    height: 32px;
+    border: 3px solid rgba(192, 38, 211, 0.25);
+    border-top: 3px solid var(--accent-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 10px auto;
+    box-shadow: 0 0 10px rgba(232, 121, 249, 0.3);
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+footer {
+    text-align: center;
+    margin-top: 4rem;
+    padding: 2rem;
+    color: var(--text-muted);
+    border-top: 1px solid #222;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: var(--accent-color);
+    color: white;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* ── Historical Growth Chart Chips ─────────────────── */
+.hist-chip {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+    transition: all 0.25s ease;
+    user-select: none;
+    letter-spacing: 0.3px;
+}
+
+.hist-chip:hover {
+    border-color: var(--chip-color, #e879f9);
+    color: var(--chip-color, #e879f9);
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-1px);
+}
+
+.hist-chip.active {
+    background: color-mix(in srgb, var(--chip-color, #e879f9) 15%, transparent);
+    border-color: var(--chip-color, #e879f9);
+    color: var(--chip-color, #e879f9);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--chip-color, #e879f9) 40%, transparent);
+}

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chennai Land AI — Dashboard</title>
+    <meta name="description"
+        content="AI-powered Chennai real estate valuation dashboard with street-level predictions and year-wise growth analytics.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <!-- ══════════════════════════════════════════════════════════════
+     SIDEBAR
+══════════════════════════════════════════════════════════════ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">🏙️</div>
+            <span class="brand-text">Chennai Land AI</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-label">MAIN</div>
+            <a href="#" class="nav-item active" data-section="dashboard">
+                <span class="nav-icon">📊</span><span class="nav-text">Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-section="predict">
+                <span class="nav-icon">🔮</span><span class="nav-text">Price Predictor</span>
+            </a>
+            <a href="#" class="nav-item" data-section="growth">
+                <span class="nav-icon">📈</span><span class="nav-text">Year-wise Growth</span>
+            </a>
+            <a href="#" class="nav-item" data-section="alternatives">
+                <span class="nav-icon">💡</span><span class="nav-text">Smart Picks</span>
+            </a>
+            <a href="#" class="nav-item" data-section="projects">
+                <span class="nav-icon">🏢</span><span class="nav-text">Famous Projects</span>
+            </a>
+
+            <div class="nav-label" style="margin-top:1.5rem;">ANALYTICS</div>
+            <a href="#" class="nav-item" data-section="market">
+                <span class="nav-icon">🗺️</span><span class="nav-text">Market Overview</span>
+            </a>
+            <a href="#" class="nav-item" data-section="areas">
+                <span class="nav-icon">📍</span><span class="nav-text">All Areas</span>
+            </a>
+
+            <div class="nav-label" style="margin-top:1.5rem;">ACCOUNT</div>
+            <a href="#" class="nav-item" onclick="logout()">
+                <span class="nav-icon">🚪</span><span class="nav-text">Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- ══════════════════════════════════════════════════════════════
+     MAIN WRAPPER
+══════════════════════════════════════════════════════════════ -->
+    <div class="main-wrapper">
+
+        <!-- TOP NAVBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="global-search" placeholder="Search area, street…" autocomplete="off">
+                    <div class="search-results" id="search-results"></div>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-icon" title="Notifications">🔔</div>
+                <div class="topbar-icon" title="Messages">✉️</div>
+
+                <!-- ── THEME TOGGLE ── -->
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="toggle-label" id="theme-label">Dark</span>
+                    <label class="theme-toggle" title="Switch theme" id="theme-toggle-wrap">
+                        <input type="checkbox" id="theme-checkbox" aria-label="Toggle light/dark mode">
+                        <div class="toggle-track">
+                            <div class="toggle-thumb" id="toggle-thumb">🌙</div>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="user-pill">
+                    <div class="user-avatar" id="user-avatar">G</div>
+                    <span class="user-name" id="user-name">Guest</span>
+                    <span style="color:#718096;">▾</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main class="content">
+
+            <!-- ─── WELCOME ──────────────────────────────────────────── -->
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title" id="page-greeting">Hi, Welcome back! 👋</h1>
+                    <p class="page-sub">Chennai Real Estate Intelligence — AI-powered valuations & analytics</p>
+                </div>
+                <button class="btn-primary" onclick="showSection('predict')">+ New Valuation</button>
+            </div>
+
+            <!-- ─── KPI STAT CARDS ────────────────────────────────────── -->
+            <div class="kpi-row">
+                <div class="kpi-card kpi-green">
+                    <div class="kpi-icon-wrap">📍</div>
+                    <div class="kpi-body">
+                        <div class="kpi-label">Total Areas</div>
+                        <div class="kpi-value">130+</div>
+                        <div class="kpi-sub">Streets & localities</div>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-blue">
+                    <div class="kpi-icon-wrap">🤖</div>
+                    <div class="kpi-body">
+                        <div class="kpi-label">Model Accuracy</div>
+                        <div class="kpi-value">92%</div>
+                        <div class="kpi-sub">R² Score · RF Regressor</div>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-pink">
+                    <div class="kpi-icon-wrap">💰</div>
+                    <div class="kpi-body">
+                        <div class="kpi-label">Avg Price (Premium)</div>
+                        <div class="kpi-value">₹22K</div>
+                        <div class="kpi-sub">per sq.ft · Nungambakkam</div>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-orange">
+                    <div class="kpi-icon-wrap">📈</div>
+                    <div class="kpi-body">
+                        <div class="kpi-label">25Y Growth</div>
+                        <div class="kpi-value">600%</div>
+                        <div class="kpi-sub">OMR corridor since 2000</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ─── MAIN GRID ─────────────────────────────────────────── -->
+            <div class="dash-grid">
+
+                <!-- LEFT COL: Predictor + Alternatives -->
+                <div class="dash-col-main">
+
+                    <!-- Predict Section -->
+                    <div class="widget" id="section-predict">
+                        <div class="widget-header">
+                            <h2 class="widget-title">🔮 AI Price Predictor</h2>
+                            <span class="badge-live">LIVE AI</span>
+                        </div>
+                        <form id="prediction-form" class="predict-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Location / Street</label>
+                                    <div class="custom-select-wrapper">
+                                        <div class="custom-select-trigger">
+                                            <input type="text" id="location" placeholder="Search area or street…"
+                                                autocomplete="off" required>
+                                            <span class="dropdown-arrow">▼</span>
+                                        </div>
+                                        <div class="options-container" id="options-container"></div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Land Area (sq.ft)</label>
+                                    <input type="number" id="sqft" placeholder="e.g. 1200" required min="100"
+                                        max="15000">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>BHK</label>
+                                    <input type="number" id="bhk" placeholder="e.g. 3" required min="1" max="10">
+                                </div>
+                                <div class="form-group">
+                                    <label>Building Age (yrs)</label>
+                                    <input type="number" id="age" placeholder="e.g. 5" required min="0" max="60">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-predict">
+                                <span id="predict-text">Calculate Valuation ⚡</span>
+                                <div class="btn-spinner" id="predict-spinner"></div>
+                            </button>
+                            <div id="loader" class="loader"></div>
+                        </form>
+
+                        <!-- Result strip -->
+                        <div id="result-strip" class="result-strip" style="display:none;">
+                            <div class="result-col">
+                                <div class="result-label">Estimated Value</div>
+                                <div id="price-output" class="result-price">₹0</div>
+                            </div>
+                            <div class="result-col">
+                                <div class="result-label">Price / sq.ft</div>
+                                <div id="price-per-sqft" class="result-secondary">₹0</div>
+                            </div>
+                            <div class="result-col">
+                                <div class="result-label">Monthly EMI</div>
+                                <div id="emi-value-display" class="result-secondary">₹0</div>
+                            </div>
+                            <div class="result-col">
+                                <div class="result-label">Investment Rating</div>
+                                <div id="rating-value" class="result-secondary" style="color:#e879f9;">—</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Smart Alternatives (populated by JS) -->
+                    <div class="widget" id="section-alternatives" style="display:none;">
+                        <div class="widget-header">
+                            <h2 class="widget-title">💡 Smarter Picks — Same Config, Lower Price</h2>
+                        </div>
+                        <p id="alt-subtitle" style="color:var(--text-muted);font-size:0.83rem;margin-bottom:1rem;"></p>
+                        <div id="alt-loading"
+                            style="display:none;text-align:center;padding:1rem;color:var(--text-muted);">Scanning
+                            Chennai areas…</div>
+                        <div id="alt-table-wrap">
+                            <table class="alt-table" id="alt-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Area / Street</th>
+                                        <th>Total Price</th>
+                                        <th>₹/sq.ft</th>
+                                        <th>Savings</th>
+                                        <th>Save %</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="alt-body"></tbody>
+                            </table>
+                        </div>
+                        <p id="alt-none" style="display:none;color:var(--text-muted);padding:1rem 0;">🎉 Your area is
+                            already among the most affordable!</p>
+                    </div>
+
+                    <!-- Famous Projects Section -->
+                    <div class="widget" id="section-projects">
+                        <div class="widget-header">
+                            <h2 class="widget-title">🏢 Famous Real Estate Projects — Chennai 2025</h2>
+                            <span style="font-size:0.7rem;color:var(--text-muted);">Source: 99acres · MagicBricks ·
+                                housing.com</span>
+                        </div>
+                        <p style="color:var(--text-muted);font-size:0.82rem;margin-bottom:1rem;">Select an area to
+                            explore top residential projects by leading builders.</p>
+                        <!-- Area selector tabs -->
+                        <div id="proj-tabs" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.2rem;"></div>
+                        <!-- Projects grid -->
+                        <div id="proj-grid"
+                            style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;">
+                        </div>
+                    </div>
+
+                    <!-- Year-wise growth chart -->
+                    <div class="widget" id="section-growth">
+                        <div class="widget-header">
+                            <h2 class="widget-title">📈 Year-wise Price Growth (2000–2025)</h2>
+                        </div>
+                        <p style="color:var(--text-muted);font-size:0.82rem;margin-bottom:1rem;">₹/sq.ft appreciation
+                            across <strong style="color:var(--primary);">all 41 Chennai zones</strong>. Click chips to
+                            toggle.</p>
+                        <div id="area-filter-chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem;">
+                        </div>
+                        <div style="display:flex;gap:8px;margin-bottom:1rem;">
+                            <button type="button" id="select-all-btn" class="btn-sm">Select All</button>
+                            <button type="button" id="clear-all-btn" class="btn-sm btn-sm-ghost">Clear All</button>
+                        </div>
+                        <div style="height:420px;">
+                            <canvas id="historicalChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDEBAR COL -->
+                <div class="dash-col-side">
+
+                    <!-- Market Avg chart -->
+                    <div class="widget" id="section-market">
+                        <div class="widget-header">
+                            <h2 class="widget-title">🗺️ Market Avg by Area</h2>
+                        </div>
+                        <div style="height:240px;">
+                            <canvas id="avgPriceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Area list widget -->
+                    <div class="widget" id="section-areas">
+                        <div class="widget-header">
+                            <h2 class="widget-title">📍 All Areas</h2>
+                            <span id="area-count" class="badge-count">−</span>
+                        </div>
+                        <div class="area-list" id="area-list"></div>
+                    </div>
+
+                    <!-- Quick insights -->
+                    <div class="widget">
+                        <div class="widget-header">
+                            <h2 class="widget-title">🔔 Market Insights</h2>
+                        </div>
+                        <ul class="insight-list">
+                            <li class="insight-item insight-green">
+                                <span class="insight-dot"></span>
+                                <div>
+                                    <strong>OMR Corridor Boom</strong>
+                                    <div class="insight-sub">+600% appreciation since 2000</div>
+                                </div>
+                            </li>
+                            <li class="insight-item insight-blue">
+                                <span class="insight-dot"></span>
+                                <div>
+                                    <strong>Koyambedu Rising</strong>
+                                    <div class="insight-sub">+22.9% YoY · Metro connectivity</div>
+                                </div>
+                            </li>
+                            <li class="insight-item insight-pink">
+                                <span class="insight-dot"></span>
+                                <div>
+                                    <strong>Pallavaram Value Zone</strong>
+                                    <div class="insight-sub">+57.5% in 3 years · Airport proximity</div>
+                                </div>
+                            </li>
+                            <li class="insight-item insight-orange">
+                                <span class="insight-dot"></span>
+                                <div>
+                                    <strong>Potheri/Kattankulathur</strong>
+                                    <div class="insight-sub">Budget pick · SRM campus demand</div>
+                                </div>
+                            </li>
+                            <li class="insight-item insight-green">
+                                <span class="insight-dot"></span>
+                                <div>
+                                    <strong>Madhavaram 60% Growth</strong>
+                                    <div class="insight-sub">60.3% YoY · North Chennai infra push</div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Trend chart -->
+                    <div class="widget">
+                        <div class="widget-header">
+                            <h2 class="widget-title">🌊 Price vs Area Trend</h2>
+                        </div>
+                        <div style="height:200px;">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
